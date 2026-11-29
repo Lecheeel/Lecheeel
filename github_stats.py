@@ -89,10 +89,10 @@ class Queries(object):
                         params=tuple(params.items()),
                     )
                 if r_async.status == 202:
-                    # print(f"{path} returned 202. Retrying...")
-                    print(f"A path returned 202. Retrying...")
                     await asyncio.sleep(2)
                     continue
+                if r_async.status == 204:
+                    return {}
 
                 result = await r_async.json()
                 if result is not None:
@@ -107,13 +107,13 @@ class Queries(object):
                         params=tuple(params.items()),
                     )
                     if r_requests.status_code == 202:
-                        print(f"A path returned 202. Retrying...")
                         await asyncio.sleep(2)
                         continue
-                    elif r_requests.status_code == 200:
+                    if r_requests.status_code == 204:
+                        return {}
+                    if r_requests.status_code == 200:
                         return r_requests.json()
-        # print(f"There were too many 202s. Data for {path} will be incomplete.")
-        print("There were too many 202s. Data for this repository will be incomplete.")
+        print("GitHub REST API did not return statistics after repeated attempts.")
         return dict()
 
     @staticmethod

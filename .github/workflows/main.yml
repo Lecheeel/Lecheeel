@@ -3,6 +3,8 @@ name: Generate Stats Images
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - README.md
   schedule:
     - cron: "5 0 * * *"
   workflow_dispatch:
@@ -17,17 +19,17 @@ permissions:
 jobs:
   build:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.8
+      - name: Set up Python 3.12
         uses: actions/setup-python@v6
         with:
-          python-version: "3.8"
+          python-version: "3.12"
           architecture: "x64"
           cache: "pip"
 
